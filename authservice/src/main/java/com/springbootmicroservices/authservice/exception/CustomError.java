@@ -1,9 +1,8 @@
 package com.springbootmicroservices.authservice.exception;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import lombok.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 
 import java.time.LocalDateTime;
@@ -15,6 +14,8 @@ import java.util.List;
  */
 @Getter
 @Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class CustomError {
 
     @Builder.Default
@@ -38,6 +39,8 @@ public class CustomError {
      */
     @Getter
     @Builder
+    @AllArgsConstructor
+    @NoArgsConstructor
     public static class CustomSubError {
 
         private String message;

@@ -1,6 +1,7 @@
 package com.springbootmicroservices.authservice.service.impl;
 
 import com.springbootmicroservices.authservice.client.UserServiceClient;
+import com.springbootmicroservices.authservice.exception.UserAlreadyExistException;
 import com.springbootmicroservices.authservice.model.auth.User;
 import com.springbootmicroservices.authservice.model.auth.dto.request.RegisterRequest;
 import com.springbootmicroservices.authservice.service.RegisterService;
@@ -24,7 +25,7 @@ public class RegisterServiceImpl implements RegisterService {
      * @return the registered {@link User} object
      */
     @Override
-    public User registerUser(RegisterRequest registerRequest) {
+    public User registerUser(RegisterRequest registerRequest)throws UserAlreadyExistException {
         return userServiceClient.register(registerRequest).getBody();
     }
 

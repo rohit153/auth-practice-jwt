@@ -1,5 +1,6 @@
 package com.springbootmicroservices.authservice.controller;
 
+import com.springbootmicroservices.authservice.exception.UserAlreadyExistException;
 import com.springbootmicroservices.authservice.model.auth.dto.request.LoginRequest;
 import com.springbootmicroservices.authservice.model.auth.dto.request.RegisterRequest;
 import com.springbootmicroservices.authservice.model.auth.dto.request.TokenInvalidateRequest;
@@ -41,7 +42,7 @@ public class AuthController {
      * @return a response indicating success
      */
     @PostMapping("/register")
-    public CustomResponse<Void> registerAdmin(@RequestBody @Valid final RegisterRequest registerRequest) {
+    public CustomResponse<Void> registerAdmin(@RequestBody @Valid final RegisterRequest registerRequest)throws UserAlreadyExistException {
         registerService.registerUser(registerRequest);
         return CustomResponse.SUCCESS;
     }

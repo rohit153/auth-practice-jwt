@@ -1,5 +1,6 @@
 package com.springbootmicroservices.userservice.controller;
 
+import com.springbootmicroservices.userservice.exception.UserAlreadyExistException;
 import com.springbootmicroservices.userservice.model.common.dto.response.CustomResponse;
 import com.springbootmicroservices.userservice.model.user.Token;
 import com.springbootmicroservices.userservice.model.user.dto.request.LoginRequest;
@@ -46,7 +47,7 @@ public class UserController {
      * @return a {@link CustomResponse} indicating the success of the registration
      */
     @PostMapping("/register")
-    public CustomResponse<Void> registerUser(@RequestBody @Validated final RegisterRequest registerRequest) {
+    public CustomResponse<Void> registerUser(@RequestBody @Validated final RegisterRequest registerRequest)throws UserAlreadyExistException {
         log.info("UserController | registerUser");
         registerService.registerUser(registerRequest);
         return CustomResponse.SUCCESS;

@@ -1,24 +1,33 @@
+
+
+
 spring:
   application:
     name: userservice
 
-  config:
-    import: optional:file:.env[.properties]
   datasource:
     name: mysql
-    url: jdbc:mysql://${SECURITY_DB_IP:localhost}:${SECURITY_DB_PORT:3306}/springbootmicroservicesjwtuser
-    username: ${DATABASE_USERNAME:root}
-    password: ${DATABASE_PASSWORD:password}
+    url: jdbc:mysql://localhost:3306/springbootmicroservicesjwtuser
+    username: root
+    password: Root@1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      connection-timeout: 30000
+      idle-timeout: 10000
+      max-lifetime: 30000
+      minimum-idle: 2
+      maximum-pool-size: 10
+      initialization-fail-timeout: -1
+
   jpa:
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.MySQLDialect
-        format_sql: true
     hibernate:
       ddl-auto: update
       naming:
         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
-
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
 
 eureka:
   client:
@@ -36,4 +45,5 @@ logging:
     org.springframework.security.web.authentication: DEBUG
     org.springframework.security.web.access.intercept.FilterSecurityInterceptor: DEBUG
     org.springframework.security.access.intercept.AbstractSecurityInterceptor: DEBUG
+
 

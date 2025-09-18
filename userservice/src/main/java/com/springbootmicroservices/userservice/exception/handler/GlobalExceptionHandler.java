@@ -152,6 +152,8 @@ public class GlobalExceptionHandler {
                 .header(CustomError.Header.API_ERROR.getName())
                 .message(ex.getMessage())
                 .build();
+        System.out.println("this is message :" + ex.getMessage());
+        System.out.println("this is message :" + ex.getLocalizedMessage());
 
         return new ResponseEntity<>(customError, HttpStatus.CONFLICT);
     }

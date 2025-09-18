@@ -43,8 +43,8 @@ public class CustomBearerTokenAuthenticationFilter extends OncePerRequestFilter 
         log.debug("API Request was secured with Security!");
 
         final String authorizationHeader = httpServletRequest.getHeader(HttpHeaders.AUTHORIZATION);
-
-        if (Token.isBearerToken(authorizationHeader)) {
+        boolean isValid = Token.isBearerToken(authorizationHeader);
+        if (isValid) {
             final String jwt = Token.getJwt(authorizationHeader);
             userServiceClient.validateToken(jwt);
         }

@@ -1,5 +1,6 @@
 package com.springbootmicroservices.authservice.client;
 
+import com.springbootmicroservices.authservice.exception.UserAlreadyExistException;
 import com.springbootmicroservices.authservice.model.auth.User;
 import com.springbootmicroservices.authservice.model.auth.dto.request.LoginRequest;
 import com.springbootmicroservices.authservice.model.auth.dto.request.RegisterRequest;
@@ -29,7 +30,7 @@ public interface UserServiceClient {
      * @return the registered user
      */
     @PostMapping("/register")
-    ResponseEntity<User> register(@RequestBody @Valid final RegisterRequest request);
+    ResponseEntity<User> register(@RequestBody @Valid final RegisterRequest request) throws UserAlreadyExistException;
 
     /**
      * Validates the given token by making a POST request to the User Service.
